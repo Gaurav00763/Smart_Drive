@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - Smart Drive</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+    .dashboard {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        min-height: 70vh;
+    }
+    h2 {
+        text-align:center;
+        color:#007BFF;
+        margin-bottom:1.5rem;
+    }
+    table {
+        width:100%;
+        border-collapse:collapse;
+        margin-top:1rem;
+    }
+    thead th {
+        background:#007BFF;
+        color:#fff;
+        padding:0.8rem;
+        text-align:left;
+    }
+    tbody td {
+        padding:0.8rem;
+        border-bottom:1px solid #ddd;
+    }
+    tbody tr:nth-child(even) {
+        background:#f9f9f9;
+    }
+    tbody tr:hover {
+        background:#e6f7ff;
+    }
+    .status {
+        padding:0.3rem 0.6rem;
+        border-radius:8px;
+        color:#fff;
+        font-weight:600;
+        font-size:0.9rem;
+        display:inline-block;
+        text-align:center;
+    }
+    .status.pending { background:#ffc107; }       /* yellow */
+    .status.confirmed { background:#17a2b8; }     /* blue */
+    .status.completed { background:#28a745; }     /* green */
+    .status.cancelled { background:#dc3545; }     /* red */
+    .cancel-btn {
+        background:#dc3545;
+        color:#fff;
+        padding:0.3rem 0.6rem;
+        border-radius:5px;
+        text-decoration:none;
+        font-weight:500;
+    }
+    .cancel-btn:hover {
+        background:#b02a37;
+    }
+</style>
+</head>
+<body>
+{% include 'navbar.html' %}
+
+<section class="dashboard">
+    <h2>All Bookings</h2>
+
+    {% if bookings %}
+    <table>
+        <thead>
+            <tr>
+                <th>Vehicle</th>
+                <th>User</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Total Price</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b['vehicle_name'] }}</td>
+                <td>{{ b['user_name'] }}</td>
+                <td>{{ b['start_date'] }}</td>
+                <td>{{ b['end_date'] }}</td>
+                <td>${{ b['total_price'] }}</td>
+                <td>
+                    {% if b['status']|lower == 'pending' %}
+                        <span class="status pending">Pending</span>
+                    {% elif b['status']|lower == 'confirmed' %}
+                        <span class="status confirmed">Confirmed</span>
+                    {% elif b['status']|lower == 'completed' %}
+                        <span class="status completed">Completed</span>
+                    {% elif b['status']|lower == 'cancelled' %}
+                        <span class="status cancelled">Cancelled</span>
+                    {% else %}
+                        <span class="status">Unknown</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if b['status']|lower == 'pending' %}
+                        <a href="{{ url_for('admin_cancel_booking', booking_id=b['id']) }}" class="cancel-btn" onclick="return confirm('Are you sure you want to cancel this booking?');">Cancel</a>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="text-align:center; margin-top:2rem;">No bookings yet.</p>
+    {% endif %}
+</section>
+
+{% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,445 @@
+/* ===================== ROOT VARIABLES ===================== */
+:root {
+    --primary: #1976D2;       /* Premium Blue */
+    --secondary: #0D47A1;     /* Darker Blue Accent */
+    --accent: var(--primary);
+    --muted: #6B7280;         /* Neutral muted for texts */
+    --bg-light: #F5F7FA;      /* Light background */
+    --surface: #FFFFFF;       /* Card background */
+    --glass: rgba(25,118,210,0.06);
+    --text-light: #0b1320;
+    --text-dark: #E6EEF6;
+    --card-dark: #0B1320;     
+    --bg-dark: #071426;       
+    --shadow: rgba(0,0,0,0.1);
+}
+
+/* ===================== LIGHT THEME ===================== */
+[data-theme="light"] {
+    --bg1: var(--bg-light);
+    --bg2: #E9F0FA;
+    --card: var(--surface);
+    --text: var(--text-light);
+    --glass: rgba(25,118,210,0.06);
+    --shadow: rgba(2,6,23,0.08);
+}
+
+/* ===================== DARK THEME ===================== */
+[data-theme="dark"] {
+    --bg1: var(--bg-dark);
+    --bg2: #022037;
+    --card: var(--card-dark);
+    --text: var(--text-dark);
+    --glass: rgba(255,255,255,0.03);
+    --shadow: rgba(0,0,0,0.5);
+}
+
+/* ===================== GLOBAL STYLES ===================== */
+* { box-sizing: border-box; margin:0; padding:0; }
+html, body {
+    height: 100%;
+    font-family: "Poppins", system-ui, Arial;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    color: var(--text);
+    scroll-behavior: smooth;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* ===================== NAVBAR ===================== */
+/* ===================== NAVBAR ===================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: #1976D2; /* deep blue navbar */
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    border-radius: 0 0 12px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.navbar .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.navbar .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+/* Hover, focus, active for links (works on touch too) */
+.navbar a:hover,
+.navbar a:focus,
+.navbar a:active {
+    background: rgba(255, 255, 255, 0.2); /* subtle hover background */
+    color: #FFC107; /* golden accent on hover */
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 6px 10px;
+    transition: all 0.3s;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus,
+.theme-toggle:active {
+    transform: scale(1.1);
+    background: #FFC107; /* golden hover */
+    color: #1976D2; /* blue text on hover */
+}
+
+/* Responsive for mobile */
+@media(max-width: 900px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+
+/* ===================== HERO ===================== */
+.hero {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    color: #fff;
+    border-radius: 12px;
+    margin: 1rem 2rem;
+}
+.hero h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+.hero p { font-size: 1.2rem; }
+
+/* ===================== VEHICLES ===================== */
+.vehicles { padding: 2rem; max-width: 1200px; margin: auto; }
+.vehicles h2 { text-align: center; margin-bottom: 2rem; font-size: 2rem; color: var(--primary); }
+.vehicle-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap: 1.8rem;
+}
+.vehicle-card {
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px var(--shadow);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.vehicle-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px var(--shadow);
+}
+.vehicle-card img { width: 100%; height: 180px; object-fit: cover; }
+.vehicle-card .info { padding: 1rem; }
+.vehicle-card .info h3 { margin:0 0 0.5rem 0; font-size:1.3rem; color: var(--secondary); }
+.vehicle-card .info p { margin:0.2rem 0; font-size:0.95rem; }
+.book-btn {
+    display:inline-block;
+    margin-top:0.8rem;
+    background: var(--primary);
+    color:#fff;
+    padding:0.6rem 1.2rem;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:600;
+    transition: transform 0.3s, background 0.3s;
+}
+.book-btn:hover {
+    transform: scale(1.05);
+    background: var(--secondary);
+}
+
+/* ===================== AUTH FORMS ===================== */
+.auth-form {
+    max-width: 400px;
+    margin:3rem auto;
+    padding:2rem;
+    background: var(--card);
+    border-radius:12px;
+    box-shadow:0 6px 18px var(--shadow);
+}
+.auth-form h2 { text-align:center; margin-bottom:1.5rem; color:var(--primary); }
+.auth-form label { margin:0.5rem 0 0.2rem 0; color: var(--text); }
+.auth-form input {
+    padding:0.5rem;
+    border-radius:6px;
+    border:1px solid var(--primary);
+    background: var(--bg1);
+    color: var(--text);
+    width: 100%;
+    transition:0.3s;
+}
+.auth-form input:focus { border-color: var(--secondary); box-shadow:0 0 8px var(--glass); }
+.auth-form button {
+    margin-top:1rem;
+    padding:0.6rem 1rem;
+    border:none;
+    border-radius:8px;
+    background: var(--primary);
+    color:#fff;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+.auth-form button:hover { background: var(--secondary); transform: scale(1.05); }
+
+/* ===================== DASHBOARD & ADMIN ===================== */
+.dashboard-container, .admin-dashboard-container {
+    max-width:1200px;
+    margin:2rem auto;
+    padding:2rem;
+    background: var(--card);
+    border-radius:12px;
+    box-shadow:0 6px 18px var(--shadow);
+    color: var(--text);
+}
+.dashboard-container h2, .admin-dashboard-container h2 { text-align:center; margin-bottom:1.5rem; color:var(--primary); }
+
+/* Tables */
+.dashboard-table, .admin-table {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:1rem;
+    background: var(--bg1);
+    color: var(--text);
+    border-radius:8px;
+    overflow:hidden;
+}
+.dashboard-table th, .dashboard-table td,
+.admin-table th, .admin-table td {
+    border:1px solid var(--primary);
+    padding:0.8rem;
+    text-align:left;
+}
+.dashboard-table th, .admin-table th { background: var(--primary); color:#fff; }
+
+/* Action Buttons */
+.edit-btn { background: var(--secondary); color:#fff; }
+.edit-btn:hover { background: var(--primary); }
+.delete-btn { background: #dc3545; color:#fff; }
+.delete-btn:hover { background: #b02a37; }
+.view-btn { background: var(--primary); color:#fff; }
+.view-btn:hover { background: var(--secondary); }
+
+/* Forms in Dashboard */
+.dashboard-form, .admin-form {
+    background: var(--bg2);
+    padding:1.5rem;
+    border-radius:12px;
+    box-shadow:0 6px 15px var(--shadow);
+    margin-bottom:2rem;
+}
+.dashboard-form input, .admin-form input {
+    background: var(--bg1);
+    color: var(--text);
+    border:1px solid var(--primary);
+    border-radius:6px;
+    padding:0.5rem;
+    margin-bottom:1rem;
+}
+.dashboard-form button, .admin-form button {
+    background: var(--primary);
+    color:#fff;
+    border:none;
+    padding:0.6rem 1rem;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+.dashboard-form button:hover, .admin-form button:hover { background: var(--secondary); transform:scale(1.05); }
+
+/* ===================== ADD BUTTON ===================== */
+.add-btn {
+    display:inline-block;
+    margin-bottom:1rem;
+    padding:0.5rem 1rem;
+    background: var(--secondary);
+    color:#fff;
+    text-decoration:none;
+    border-radius:6px;
+}
+.add-btn:hover { background: var(--primary); }
+
+/* ===================== FOOTER ===================== */
+footer {
+    text-align:center;
+    padding:1rem;
+    background: var(--primary);
+    color:#fff;
+}
+footer {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 20px; /* smaller padding */
+    font-size: 0.9rem;  /* slightly smaller text */
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-brand h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.footer-brand p {
+    margin: 2px 0 0 0;
+    font-size: 0.85rem;
+    color: #e0e0e0;
+}
+
+.footer-links a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    margin: 2px 0;
+    transition: 0.3s;
+    font-size: 0.85rem;
+}
+
+.footer-links a:hover {
+    color: var(--secondary);
+    text-decoration: underline;
+}
+
+.footer-contact p {
+    margin: 2px 0;
+    font-size: 0.85rem;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: #cfcfcf;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 6px;
+}
+
+/* ===================== DASHBOARD & ADMIN ===================== */
+.admin-dashboard-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px var(--shadow);
+    color: var(--text);
+}
+
+.admin-dashboard-container h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--primary);
+    font-size: 2rem;
+}
+
+/* ===================== BOOKING CARDS ===================== */
+.booking-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap: 1.5rem;
+}
+
+.booking-card {
+    background: var(--card);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.booking-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px var(--shadow);
+}
+
+.booking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+
+.booking-header h3 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+.status {
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--secondary);
+}
+
+.booking-card p {
+    margin: 0.3rem 0;
+    font-size: 0.95rem;
+}
+
+.booking-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.6rem;
+}
+
+.booking-actions a {
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.booking-actions .view-btn { background: var(--primary); }
+.booking-actions .view-btn:hover { background: var(--secondary); }
+
+.booking-actions .edit-btn { background: var(--secondary); }
+.booking-actions .edit-btn:hover { background: var(--primary); }
+
+.booking-actions .delete-btn { background: #dc3545; }
+.booking-actions .delete-btn:hover { background: #b02a37; }
+
+/* Responsive for small screens */
+@media(max-width: 768px){
+    .booking-cards { grid-template-columns: 1fr; }
+}

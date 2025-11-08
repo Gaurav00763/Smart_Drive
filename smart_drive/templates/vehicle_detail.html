@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ vehicle['name'] }} - Smart Drive</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+    .vehicle-detail {
+        max-width: 800px;
+        margin: 2rem auto;
+        background: var(--card);
+        border-radius: 12px;
+        box-shadow: 0 6px 18px var(--shadow);
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .vehicle-detail h2 {
+        color: var(--primary);
+        margin-bottom: 1rem;
+        font-size: 2rem;
+    }
+
+    .vehicle-detail img {
+        width: 100%;
+        max-width: 400px;
+        max-height: 300px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px var(--shadow);
+        margin-bottom: 1.5rem;
+    }
+
+    .vehicle-detail p {
+        font-size: 1rem;
+        margin: 0.3rem 0;
+        color: var(--text);
+    }
+
+    .vehicle-detail a {
+        display: inline-block;
+        margin-top: 1.5rem;
+        background: var(--primary);
+        color: #fff;
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .vehicle-detail a:hover {
+        background: var(--secondary);
+        transform: scale(1.05);
+    }
+</style>
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<section class="vehicle-detail">
+    <h2>{{ vehicle['name'] }}</h2>
+    <img src="{{ url_for('static', filename='images/' + vehicle['image']) }}" alt="{{ vehicle['name'] }}">
+    <p><strong>Type:</strong> {{ vehicle['type'] }}</p>
+    <p><strong>Brand:</strong> {{ vehicle['brand'] }}</p>
+    <p><strong>Price per day:</strong> ${{ vehicle['price_per_day'] }}</p>
+
+    <!-- Redirect to booking page -->
+    <a href="{{ url_for('book_vehicle', vehicle_id=vehicle['id']) }}">Book Now</a>
+</section>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

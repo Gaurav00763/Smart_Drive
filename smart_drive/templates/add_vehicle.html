@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Vehicle - Smart Drive</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background: #f5f5f5;
+    }
+
+    .auth-form {
+        flex: 1;
+        max-width: 500px;
+        margin: 3rem auto;
+        padding: 2rem 2.5rem;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .auth-form h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 2rem;
+        color: #333;
+    }
+
+    .auth-form label {
+        display: block;
+        margin-bottom: 0.3rem;
+        color: #555;
+        font-weight: 500;
+    }
+
+    .auth-form input {
+        width: 100%;
+        padding: 0.6rem 0.8rem;
+        margin-bottom: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: 0.3s;
+    }
+
+    .auth-form input:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 8px rgba(0,123,255,0.3);
+        outline: none;
+    }
+
+    .auth-form button {
+        width: 100%;
+        padding: 0.7rem;
+        background: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .auth-form button:hover {
+        background: #0069d9;
+        transform: scale(1.03);
+    }
+
+    @media (max-width: 500px) {
+        .auth-form {
+            margin: 2rem 1rem;
+            padding: 1.5rem;
+        }
+    }
+</style>
+</head>
+<body>
+    {% include 'navbar.html' %}
+
+    <section class="auth-form">
+        <h2>Add Vehicle</h2>
+        <form method="POST">
+            <label>Vehicle Name:</label>
+            <input type="text" name="name" placeholder="Enter vehicle name" required>
+
+            <label>Type:</label>
+            <input type="text" name="type" placeholder="e.g., Car, Bike, SUV" required>
+
+            <label>Brand:</label>
+            <input type="text" name="brand" placeholder="Vehicle brand" required>
+
+            <label>Price per day:</label>
+            <input type="number" step="0.01" name="price" placeholder="Enter price per day" required>
+
+            <label>Image filename:</label>
+            <input type="text" name="image" placeholder="e.g., honda_civic.jpg" required>
+
+            <button type="submit">Add Vehicle</button>
+        </form>
+    </section>
+
+    {% include 'footer.html' %}
+</body>
+</html>
