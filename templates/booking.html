@@ -1,0 +1,42 @@
+<div class="booking-section">
+    <h2>All Bookings</h2>
+    <table class="booking-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Vehicle</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Total Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.user_name }}</td>
+                <td>{{ b.vehicle_name }}</td>
+                <td>{{ b.start_date }}</td>
+                <td>{{ b.end_date }}</td>
+                <td>${{ b.total_price }}</td>
+                <td>
+                    {% if b.status == 'pending' %}
+                        <span class="status pending">Pending</span>
+                    {% elif b.status == 'completed' %}
+                        <span class="status completed">Completed</span>
+                    {% else %}
+                        <span class="status cancelled">Cancelled</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('view_booking', booking_id=b.id) }}" class="view-btn">View</a>
+                    <a href="{{ url_for('update_booking_status', booking_id=b.id) }}" class="edit-btn">Update</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

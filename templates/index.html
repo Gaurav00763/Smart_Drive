@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Drive - Home</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% include 'navbar.html' %}
+
+    <section class="hero">
+        <h1>Rent Your Dream Vehicle</h1>
+        <p>Smart Drive provides easy car & vehicle rentals at your fingertips.</p>
+    </section>
+
+    <section class="vehicles">
+        <h2>Available Vehicles</h2>
+        <div class="vehicle-container">
+            {% for vehicle in vehicles %}
+            <div class="vehicle-card">
+                <a href="{{ url_for('vehicle_detail', vehicle_id=vehicle['id']) }}">
+                    <img src="{{ url_for('static', filename='images/' + vehicle['image']) }}" alt="{{ vehicle['name'] }}">
+                </a>
+                <div class="info">
+                    <h3>{{ vehicle['name'] }}</h3>
+                    <p>Type: {{ vehicle['type'] }}</p>
+                    <p>Brand: {{ vehicle['brand'] }}</p>
+                    <p>Price/day: ${{ vehicle['price_per_day'] }}</p>
+                    <a class="book-btn" href="{{ url_for('vehicle_detail', vehicle_id=vehicle['id']) }}">View & Book</a>
+                </div>
+            </div>
+            {% endfor %}
+       
+       
+
+
+        </div>
+    </section>
+</body>
+</html>
+{% include 'footer.html' %}
